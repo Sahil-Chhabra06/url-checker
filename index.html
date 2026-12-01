@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="A simple browser-based tool for checking a few URL warning signs.">
+  <title>URL Checker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="URL Checker home">URL Checker</a>
+      <span class="privacy-note"><span class="privacy-dot" aria-hidden="true"></span> Analysis happens in your browser</span>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <p class="eyebrow">Check a link before you open it</p>
+      <h1 id="page-title">Check a URL</h1>
+      <p class="intro">Paste a URL below to see a few things that might be worth checking.</p>
+
+      <form class="checker" id="checker-form" novalidate>
+        <label for="url-input">URL to analyze</label>
+        <div class="input-row">
+          <div class="url-field"><span class="link-icon" aria-hidden="true">↗</span><input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com/account" spellcheck="false" aria-describedby="input-hint error-message"></div>
+          <button type="submit">Check URL</button>
+        </div>
+        <div class="form-foot"><span id="input-hint">The link is checked here. It won’t be opened.</span><span id="error-message" class="error" role="alert" hidden></span></div>
+      </form>
+
+      <div class="example-row" aria-label="Example URLs">
+        <span>Try an example</span>
+        <button type="button" class="example-chip" data-example="https://www.wikipedia.org/">Normal URL</button>
+        <button type="button" class="example-chip" data-example="http://192.0.2.10/login@account">Example with warnings</button>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><div><p class="eyebrow">Results</p><h2 id="results-title">URL review</h2></div><span class="count-badge" id="result-count"></span></div>
+      <p class="reviewed-url" id="reviewed-url"></p>
+      <div id="indicator-list" class="indicator-list"></div>
+      <div class="summary-note"><span aria-hidden="true">i</span><p><strong>Keep in mind:</strong> These are only basic checks. A warning does not prove a site is dangerous, and no warnings do not prove it is safe. HTTPS helps protect the connection but does not guarantee the site can be trusted.</p></div>
+    </section>
+
+    <section class="how-section" aria-labelledby="how-title">
+      <div class="section-title"><p class="eyebrow">About the checks</p><h2 id="how-title">What I check</h2><p>These are simple clues, not a final answer.</p></div>
+      <div class="checks-table-wrap">
+        <table class="checks-table">
+          <thead><tr><th scope="col">Check</th><th scope="col">Why it might matter</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IP address</th><td>An address made of numbers can be harder to recognize.</td></tr>
+            <tr><th scope="row">Long URL</th><td>Long links can be harder to read.</td></tr>
+            <tr><th scope="row">Has an @ sign</th><td>The actual website name comes after the @ sign.</td></tr>
+            <tr><th scope="row">Uses HTTP</th><td>The connection may not be encrypted.</td></tr>
+            <tr><th scope="row">Brand lookalike</th><td>A misspelled brand name might be trying to look familiar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer><span>URL Checker</span><span>Basic URL checks · No site visits</span></footer>
+  </main>
+</body>
+</html>
